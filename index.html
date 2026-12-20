@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elementos de Química | Clase 1</title>
+    <style>
+        /* ===== VARIABLES Y RESET (COLORES ORIGINALES INTACTOS) ===== */
+        :root {
+            --eq-gold: #E8B800;      /* Dorado más vivo */
+            --eq-dark: #0B2A3A;       /* Azul marino profundo */
+            --eq-blue: #1A4A5A;       /* Azul verdoso */
+            --eq-light: #2A6A7A;      /* Azul más claro para fondos */
+            --accent: #E94560;        /* Rojo acento */
+            --text: #1e3c4a;          /* Color de texto oscuro con tono azulado */
+            --white: #ffffff;
+            --sand: #f4e9c1;          /* Arena para detalles */
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f0f2 0%, #c8d8dc 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--eq-dark) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 6px 20px var(--shadow);
+            border-bottom: 5px solid var(--eq-gold);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        .logo-EQ {
+            width: 180px;
+            height: auto;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.2rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            color: var(--eq-gold);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* ===== NAV ===== */
+        .nav-container {
+            background: var(--eq-dark);
+            padding: 0.8rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .nav-btn {
+            background: var(--white);
+            color: var(--eq-dark);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            font-size: 0.95rem;
+        }
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== CONTENEDOR ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px var(--shadow);
+            border-left: 6px solid var(--eq-gold);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        h2 {
+            color: var(--eq-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--eq-gold);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 2rem;
+        }
+        h3 {
+            color: var(--eq-light);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        h4 {
+            color: var(--eq-blue);
+            margin: 1.2rem 0 0.6rem;
+            font-size: 1.15rem;
+        }
+
+        /* ===== CAJAS DE INFORMACIÓN ===== */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #2196f3;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .tip-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+            border-left: 5px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .bio-box {
+            background: linear-gradient(135deg, #d1ecf1 0%, #a8dadc 100%);
+            border-left: 5px solid #17a2b8;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .pharma-box {
+            background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .problem-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #28a745;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* ===== TABLAS ===== */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            min-width: 500px;
+        }
+        th {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: var(--white);
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover td {
+            background: #f8fff0;
+        }
+
+        /* ===== PESTAÑAS ===== */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .tab {
+            background: var(--sand);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--eq-dark);
+        }
+        .tab.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ===== CALCULADORAS ===== */
+        .calculator {
+            background: linear-gradient(135deg, #fff9f5 0%, #fff0e8 100%);
+            border: 3px solid var(--eq-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .calc-title {
+            color: var(--eq-blue);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .calc-input-group {
+            margin: 1rem 0;
+        }
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .calc-input-group input,
+        .calc-input-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--sand);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .calc-input-group input:focus,
+        .calc-input-group select:focus {
+            outline: none;
+            border-color: var(--eq-gold);
+        }
+        .calc-button {
+            background: var(--eq-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .calc-button:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-2px);
+        }
+        .calc-result {
+            background: var(--white);
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            display: none;
+        }
+        .calc-result.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== FLASHCARDS ===== */
+        .fc-stats {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .fc-stat {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        .fc-stat.good { background: #28a745; }
+        .fc-stat.bad { background: #dc3545; }
+        .fc-stat.pending { background: #6c757d; }
+        .fc-stat.total { background: var(--eq-light); }
+        .fc-progress {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+        }
+        .fc-progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--eq-gold), var(--accent));
+            transition: width 0.4s;
+        }
+        .flashcard-scene {
+            perspective: 1400px;
+            max-width: 720px;
+            height: 320px;
+            margin: 0 auto 1.5rem;
+        }
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: auto;
+            box-shadow: 0 8px 24px var(--shadow);
+            font-size: 1.15rem;
+        }
+        .fc-front {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: #fff;
+            border: 3px solid var(--eq-gold);
+        }
+        .fc-back {
+            background: linear-gradient(135deg, #fff9e6, var(--sand));
+            color: var(--text);
+            border: 3px solid var(--eq-gold);
+            transform: rotateY(180deg);
+        }
+        .fc-label {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+        .fc-hint {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+        .fc-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .fc-btn {
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff;
+        }
+        .fc-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .fc-btn.good { background: #28a745; }
+        .fc-btn.bad { background: #dc3545; }
+        .fc-btn:not(:disabled):hover { transform: translateY(-3px); }
+        .fc-link {
+            background: none;
+            border: none;
+            color: #6c757d;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* ===== MAPA CONCEPTUAL ===== */
+        .map-container { overflow-x: auto; padding: 1rem 0; }
+        .map-tree, .map-tree ul { list-style: none; }
+        .map-tree ul {
+            display: none;
+            padding-left: 1.6rem;
+            margin-top: 0.6rem;
+            border-left: 3px solid var(--eq-gold);
+        }
+        .map-tree li.open>ul { display: block; animation: fadeIn 0.4s ease; }
+        .map-tree li { margin: 0.4rem 0; }
+        .map-node {
+            display: inline-block;
+            background: var(--eq-blue);
+            color: #fff;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .map-node:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateX(4px);
+        }
+        .map-node.root { background: var(--accent); font-size: 1.15rem; }
+        .map-node.branch { background: var(--eq-light); }
+        .map-leaf {
+            display: inline-block;
+            background: var(--sand);
+            color: var(--text);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border: 2px solid var(--eq-gold);
+        }
+        li.has-children>.map-node::before { content: '▶ '; font-size: 0.8em; }
+        li.has-children.open>.map-node::before { content: '▼ '; font-size: 0.8em; }
+
+        /* ===== GLOSARIO ===== */
+        .glossary-term {
+            background: var(--white);
+            border: 2px solid var(--eq-gold);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .glossary-term:hover {
+            background: #fff9e6;
+            transform: translateX(5px);
+        }
+        .glossary-definition {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--eq-gold);
+        }
+        .glossary-definition.show { display: block; animation: fadeIn 0.3s ease; }
+
+        /* ===== ERRORES ===== */
+        .error-card {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3b3 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .error-title { color: #dc3545; font-weight: 700; margin-bottom: 0.5rem; }
+        .correction {
+            background: #d4edda;
+            border-left: 3px solid #28a745;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ===== FUENTES MULTIMEDIA ===== */
+        .pdf-viewer-container {
+            width: 100%;
+            height: 600px;
+            border: 3px solid var(--eq-gold);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            background: #f0f4f5;
+        }
+        .pdf-viewer-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .media-card {
+            background: linear-gradient(135deg, #f8fcfd 0%, #e9f2f5 100%);
+            border: 2px solid var(--eq-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .media-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--eq-blue);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .media-link-placeholder {
+            font-family: monospace;
+            font-size: 0.85rem;
+            background: var(--sand);
+            padding: 0.4rem 0.7rem;
+            border-radius: 6px;
+            color: var(--eq-dark);
+            word-break: break-all;
+        }
+
+        /* ===== QUIZ INTERACTIVO ORIENTADO ===== */
+        .quiz-container {
+            background: linear-gradient(135deg, var(--eq-blue) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-question {
+            font-size: 1.35rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .quiz-badge {
+            display: inline-block;
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            margin-bottom: 0.8rem;
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+        .quiz-option {
+            background: var(--white);
+            color: var(--text);
+            border: 3px solid transparent;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-align: left;
+            font-size: 1rem;
+        }
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--eq-gold);
+            transform: translateY(-3px);
+        }
+        .quiz-option.selected-ok {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+        }
+        .quiz-option.selected-try {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+        }
+        .quiz-option:disabled {
+            cursor: not-allowed;
+            opacity: 0.75;
+        }
+        .quiz-feedback {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 10px;
+            display: none;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .quiz-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+        .quiz-secondary-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 2px solid var(--white);
+            padding: 0.7rem 1.4rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .quiz-secondary-btn:hover {
+            background: var(--eq-gold);
+            border-color: var(--eq-gold);
+            color: var(--eq-dark);
+        }
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .quiz-progress span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--eq-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--eq-gold);
+        }
+
+        /* ===== IMÁGENES Y LISTAS ===== */
+        .img-container {
+            text-align: center;
+            margin: 1.8rem 0;
+        }
+        .img-container img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .img-caption {
+            font-size: 0.9rem;
+            color: var(--eq-light);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        .card ul, .info-box ul, .bio-box ul, .pharma-box ul {
+            padding-left: 1.8rem;
+            margin: 0.6rem 0;
+        }
+        .card li, .info-box li {
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.2rem; }
+            .logo-EQ { width: 150px; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-btn { padding: 0.5rem 0.9rem; font-size: 0.8rem; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .pdf-viewer-container { height: 420px; }
+            .tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+            }
+            .tab { flex-shrink: 0; padding: 0.6rem 1rem; font-size: 0.9rem; }
+            .flashcard-scene { height: 360px; }
+            .fc-face { font-size: 1rem; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="assets/img/Logo-EQ.png" alt="Logo EQ" class="logo-EQ" />
+            <div>
+                <h1>Elementos de Química</h1>
+                <p class="subtitle">Comprender la materia - Cuidar la vida</p>
+                <p class="subtitle">Clase 1: Átomos, Elementos y Tabla Periódica · UPCH</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('inicio',this)">🏠 Inicio</button>
+            <button class="nav-btn" onclick="showSection('conceptos',this)">📚 Conceptos</button>
+            <button class="nav-btn" onclick="showSection('mapa',this)">🗺️ Mapa</button>
+            <button class="nav-btn" onclick="showSection('flashcards',this)">🃏 Flashcards</button>
+            <button class="nav-btn" onclick="showSection('herramientas',this)">🧮 Herramientas</button>
+            <button class="nav-btn" onclick="showSection('aplicaciones',this)">🏥 Aplicaciones</button>
+            <button class="nav-btn" onclick="showSection('mnemotecnias',this)">🧠 Nemotecnias</button>
+            <button class="nav-btn" onclick="showSection('glosario',this)">📖 Glosario</button>
+            <button class="nav-btn" onclick="showSection('errores',this)">⚠️ Errores</button>
+            <button class="nav-btn" onclick="showSection('fuentes',this)">🎧 Fuentes</button>
+            <button class="nav-btn" onclick="showSection('bibliografia',this)">📚 Bibliografía</button>
+            <button class="nav-btn" onclick="showSection('quiz',this)">🎯 Quiz</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- ==================== INICIO ==================== -->
+        <section id="inicio" class="section active">
+            <div class="card">
+                <h2>🎯 Objetivos de la Clase</h2>
+                <div class="info-box">
+                    <ul style="font-size:1.1rem; line-height:2;">
+                        <li>✓ Conocer y explicar el modelo atómico moderno (mecánico-cuántico)</li>
+                        <li>✓ Definir y explicar la estructura interna del átomo y sus partículas subatómicas</li>
+                        <li>✓ Definir conceptos sobre masa atómica (uma), número atómico (Z), número de masa (A) e isótopos</li>
+                        <li>✓ Calcular las masas atómicas promedio y abundancias porcentuales isotópicas</li>
+                        <li>✓ Definir un elemento químico, reconocer sus símbolos y clasificarlo en la tabla periódica</li>
+                    </ul>
+                </div>
+                <h3>🩺 Relevancia para las Ciencias de la Salud</h3>
+                <div class="bio-box">
+                    <strong>¿Por qué es fundamental este tema?</strong><br>
+                    La química es la base de los procesos biológicos. Comprender la estructura de la materia permite:
+                    <ul style="margin-top:0.8rem;">
+                        <li>Entender el metabolismo celular y las funciones vitales</li>
+                        <li>Interpretar análisis clínicos (electrolitos, proteínas, gases arteriales)</li>
+                        <li>Conocer la acción de fármacos (desde aspirina hasta antirretrovirales) e inhibición enzimática</li>
+                        <li>Identificar materiales médicos, prótesis biocompatibles (titanio) y elementos esenciales para la salud</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONCEPTOS (AMPLIADA) ==================== -->
+        <section id="conceptos" class="section">
+            <div class="card">
+                <h2>📚 Conceptos Fundamentales</h2>
+                <div id="conceptos-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('conceptos-tabs','sub-quimica',this)">🧪 Química y Materia</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-modelo',this)">⚛️ Modelo Atómico y Cuánticos</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-particulas',this)">🔬 Partículas, Iones y Masa</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-elementos',this)">📋 Elementos y Tabla</button>
+                    </div>
+
+                    <!-- Química y Materia -->
+                    <div id="sub-quimica" class="tab-content active">
+                        <h3>¿Qué es la Química?</h3>
+                        <div class="info-box">
+                            La <strong>química</strong> es la ciencia natural que estudia y analiza la composición, estructura y propiedades de la materia, así como las transformaciones que experimenta y su relación con la energía.
+                        </div>
+                        <p><strong>Propiedades de la Materia:</strong></p>
+                        <ul>
+                            <li><strong>Propiedades Generales:</strong> comunes a toda la materia (masa, volumen, peso, porosidad).</li>
+                            <li><strong>Propiedades Específicas:</strong> permiten diferenciar una sustancia de otra (propiedades físicas y propiedades químicas).</li>
+                        </ul>
+                        <div class="img-container">
+                            <img src="assets/img/propiedades-materia.png" alt="Esquema de propiedades generales y específicas de la materia" class="molecule-img">
+                            <p class="img-caption">Clasificación de las propiedades de la materia: generales y específicas.</p>
+                        </div>
+                        <h3>Aportes de la Química a la Salud</h3>
+                        <ul>
+                            <li><strong>Entendimiento del cuerpo humano (Bioquímica):</strong> estudia la composición química y procesos metabólicos de los seres vivos.</li>
+                            <li><strong>Fabricación de medicamentos:</strong> inhibición de enzimas específicas o regulación de expresión génica (aspirina, antirretrovirales, etc.).</li>
+                            <li><strong>Diagnóstico médico:</strong> análisis de sangre/orina (proteínas, azúcares, electrolitos) y tecnologías como resonancia magnética y tomografía computarizada.</li>
+                            <li><strong>Materiales médicos:</strong> guantes de látex o nitrilo, catéteres, bolsas para orina, sondas, jeringas.</li>
+                            <li><strong>Prótesis y biomateriales:</strong> titanio para reemplazo óseo (biocompatible) e implantes sintéticos.</li>
+                        </ul>
+                        <div class="bio-box">
+                            <strong>Escala atómica:</strong> Un átomo es la unidad más pequeña de un elemento que conserva sus propiedades químicas. Su diámetro ronda los <strong>100 pm</strong> (picómetros), donde $1\text{ pm} = 10^{-12}\text{ m}$.
+                        </div>
+                    </div>
+
+                    <!-- Modelo Atómico Moderno -->
+                    <div id="sub-modelo" class="tab-content">
+                        <h3>Modelo Atómico Moderno (Mecánico-Cuántico)</h3>
+                        <p>Se basa en principios matemáticos de la mecánica cuántica que describen el comportamiento del electrón y consideran al átomo como un sistema energético.</p>
+                        <h4>Los 3 principios fundamentales:</h4>
+                        <ul>
+                            <li><strong>Niveles estacionarios de energía (Niels Bohr):</strong> los electrones giran en regiones energéticas sin perder ni ganar energía. Si pasan de un nivel a otro, emiten o absorben energía en forma de un <strong>fotón</strong>.</li>
+                            <li><strong>Dualidad onda-partícula (Louis de Broglie):</strong> toda partícula en movimiento posee propiedades de onda y partícula. En partículas submicroscópicas como el electrón este comportamiento es significativo (difracción e interferencia).</li>
+                            <li><strong>Principio de incertidumbre (Werner Heisenberg):</strong> es imposible conocer simultáneamente y con exactitud la posición y velocidad de un electrón.</li>
+                        </ul>
+                        <h4>Ecuación de onda de Schrödinger y Orbitales</h4>
+                        <div class="info-box">
+                            Erwin Schrödinger propuso que los electrones no giran en órbitas fijas, sino en <strong>orbitales</strong>: regiones del espacio alrededor del núcleo con alta probabilidad de encontrar al electrón.
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/modelo-atomico.png" alt="Modelo atómico moderno con núcleo y orbitales" class="molecule-img">
+                        </div>
+                        <h4>Números Cuánticos</h4>
+                        <p>No existen dos electrones en un mismo átomo con los cuatro números cuánticos iguales. Los tres primeros (n, l, m<sub>l</sub>) definen un orbital y m<sub>s</sub> diferencia a los dos electrones que lo comparten:</p>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Número cuántico</th><th>Símbolo</th><th>Valores permitidos</th><th>Qué describe</th></tr>
+                                <tr><td>Principal</td><td>n</td><td>1, 2, 3, 4, ...</td><td>Nivel de energía y tamaño del orbital</td></tr>
+                                <tr><td>Secundario (azimutal)</td><td>l</td><td>0, 1, 2, ..., (n - 1)</td><td>Forma del orbital (s=0, p=1, d=2, f=3)</td></tr>
+                                <tr><td>Magnético</td><td>m<sub>l</sub></td><td>-l, ..., 0, ..., +l</td><td>Orientación espacial del orbital</td></tr>
+                                <tr><td>Espín</td><td>m<sub>s</sub></td><td>-½, +½</td><td>Sentido de rotación del electrón sobre su eje</td></tr>
+                            </table>
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/orbitales-atomicos.png" alt="Formas de los orbitales s, p, d y f" class="molecule-img">
+                            <p class="img-caption">Representación espacial de orbitales atómicos según el subnivel.</p>
+                        </div>
+                        <div class="tip-box">
+                            <strong>Capacidad máxima:</strong> Cada orbital individual alberga como máximo <strong>2 electrones</strong> con espines opuestos (+½ y -½).
+                        </div>
+                    </div>
+
+                    <!-- Partículas, Iones y Masa -->
+                    <div id="sub-particulas" class="tab-content">
+                        <h3>Partículas Subatómicas Fundamentales</h3>
+                        <p>El átomo está compuesto por electrones, protones y neutrones. Además, protones y neutrones están formados internamente por partículas fundamentales llamadas <strong>quarks</strong>.</p>
+                        <div class="img-container">
+                            <img src="assets/img/particulas-subatomicas.png" alt="Infografía de protón, neutrón y electrón" class="molecule-img">
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Partícula</th><th>Símbolo</th><th>Masa (uma)</th><th>Masa (kg)</th><th>Carga relativa</th><th>Carga absoluta (C)</th></tr>
+                                <tr><td>Protón</td><td>p⁺</td><td>≈ 1</td><td>1,67 × 10⁻²⁷</td><td>+1</td><td>+1,6 × 10⁻¹⁹</td></tr>
+                                <tr><td>Neutrón</td><td>n⁰</td><td>≈ 1</td><td>1,67 × 10⁻²⁷</td><td>0</td><td>0</td></tr>
+                                <tr><td>Electrón</td><td>e⁻</td><td>1/1840</td><td>9,1 × 10⁻³¹</td><td>-1</td><td>-1,6 × 10⁻¹⁹</td></tr>
+                            </table>
+                        </div>
+                        <h3>Número Atómico (Z), Número de Masa (A) e Iones</h3>
+                        <div class="info-box">
+                            <strong>Número atómico (Z):</strong> cantidad de protones en el núcleo (<strong>Z = p⁺</strong>). Es lo que distingue a un elemento químico de otro.<br>
+                            <strong>Número de masa (A):</strong> suma de protones y neutrones (<strong>A = Z + n⁰</strong>).<br>
+                            <strong>Átomo neutro:</strong> tiene igual número de protones y electrones (<strong>p⁺ = e⁻</strong>).<br>
+                            <strong>Iones:</strong> átomos que han ganado o perdido electrones.<br>
+                            • <strong>Catión (+):</strong> pierde electrones (tiene menos e⁻ que p⁺).<br>
+                            • <strong>Anión (-):</strong> gana electrones (tiene más e⁻ que p⁺).
+                        </div>
+                        <h3>Isótopos</h3>
+                        <p>Átomos de un mismo elemento (igual número de protones Z) pero diferente número de neutrones y, por lo tanto, distinto número de masa (A). Sus propiedades químicas son similares.</p>
+                        <div class="img-container">
+                            <img src="assets/img/isotopos-hidrogeno.png" alt="Isótopos del hidrógeno: protio, deuterio y tritio" class="molecule-img">
+                            <p class="img-caption">Isótopos del hidrógeno: Protio (0 n⁰), Deuterio (1 n⁰) y Tritio (2 n⁰).</p>
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/isotopos-carbono.png" alt="Isótopos Carbono-12 y Carbono-14" class="molecule-img">
+                        </div>
+                        <h3>Unidad de Masa Atómica (uma) y Masa Atómica Promedio</h3>
+                        <div class="bio-box">
+                            <strong>1 uma</strong> se define como la doceava parte (1/12) de la masa de un átomo de carbono-12:<br>
+                            1 uma ≈ 1,66 × 10⁻²⁴ g (utilizando el número de Avogadro: 6,02 × 10²³ átomos/mol).<br><br>
+                            <strong>Masa atómica promedio:</strong> promedio ponderado de las masas de los isótopos naturales según su abundancia porcentual (%):<br>
+                            <strong>Masa promedio = (%₁·A₁ + %₂·A₂ + %₃·A₃ + ...) / 100</strong>
+                        </div>
+                    </div>
+
+                    <!-- Elementos y Tabla Periódica -->
+                    <div id="sub-elementos" class="tab-content">
+                        <h3>Elementos Químicos</h3>
+                        <p>Un <strong>elemento</strong> es una sustancia pura constituida por una sola clase de átomos (todos con igual Z). No puede descomponerse en sustancias más simples por reacciones químicas. Se representa mediante símbolos (ej. H, Na, Fe, Ag, Au).</p>
+                        <div class="img-container">
+                            <img src="assets/img/tabla-periodica-mini.png" alt="Tabla periódica de los elementos" class="molecule-img">
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/clasificacion-metales.png" alt="Ubicación de metales, no metales, metaloides y gases nobles" class="molecule-img">
+                            <p class="img-caption">Distribución general de metales, metaloides, no metales y gases nobles.</p>
+                        </div>
+                        <h3>Clasificación de los Elementos</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Grupo</th><th>Propiedades principales</th><th>Ejemplos</th></tr>
+                                <tr><td><strong>Metales</strong></td><td>Pierden e⁻ formando <strong>cationes (+)</strong>. Buenos conductores de calor y electricidad. Dúctiles y maleables. Altos puntos de fusión. Sólidos (excepto Hg). Óxidos <strong>básicos</strong>.</td><td>Na, K, Ca, Fe, Cu, Al, Au, Ag</td></tr>
+                                <tr><td><strong>No metales</strong></td><td>Ganan e⁻ formando <strong>aniones (-)</strong>. Malos conductores. Sólidos suelen ser quebradizos y opacos. Existen en sólido, líquido (Br) y gas. Óxidos <strong>ácidos</strong> en agua.</td><td>H, C, N, O, F, P, S, Cl, Br, I</td></tr>
+                                <tr><td><strong>Metaloides</strong></td><td>Son 8 (B, Si, Ge, As, Sb, Te, Po, At). Propiedades intermedias. <strong>Semiconductores</strong> (su conductividad aumenta con la temperatura).</td><td>B, Si, Ge, As, Sb, Te</td></tr>
+                                <tr><td><strong>Gases nobles</strong></td><td>Grupo 18. Muy estables e inertes debido a su capa de valencia completa.</td><td>He, Ne, Ar, Kr, Xe, Rn</td></tr>
+                            </table>
+                        </div>
+                        <div class="tip-box">
+                            <strong>Datos actuales de la tabla periódica:</strong> 118 elementos confirmados (~31 radiactivos, 22 sintéticos). A condiciones ambientales existen 11 gases y 2 líquidos (Hg y Br).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MAPA CONCEPTUAL ==================== -->
+        <section id="mapa" class="section">
+            <div class="card">
+                <h2>🗺️ Mapa Conceptual Interactivo</h2>
+                <p style="margin-bottom:1rem;">Haz <strong>clic</strong> en cada nodo para desplegar u ocultar sus ramas.</p>
+                <div class="map-container">
+                    <ul class="map-tree">
+                        <li class="has-children open">
+                            <div class="map-node root" onclick="toggleMap(this)">🧪 Química, Átomos y Elementos</div>
+                            <ul>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">🔬 Química y Materia</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Propiedades generales y específicas</span></li>
+                                        <li><span class="map-leaf">Aportes a la salud: bioquímica, fármacos, diagnóstico, materiales y prótesis</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">⚛️ Modelo Atómico Moderno</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Niveles estacionarios (Bohr)</span></li>
+                                        <li><span class="map-leaf">Dualidad onda-partícula (De Broglie)</span></li>
+                                        <li><span class="map-leaf">Principio de incertidumbre (Heisenberg)</span></li>
+                                        <li><span class="map-leaf">Ecuación de Schrödinger y orbitales</span></li>
+                                        <li><span class="map-leaf">Números cuánticos (n, l, mₗ, mₛ)</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">🔬 Partículas, Iones e Isótopos</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Protón (p⁺), Neutrón (n⁰), Electrón (e⁻) y quarks</span></li>
+                                        <li><span class="map-leaf">Z = p⁺ | A = Z + n⁰</span></li>
+                                        <li><span class="map-leaf">Cationes (+) pierden e⁻ | Aniones (-) ganan e⁻</span></li>
+                                        <li><span class="map-leaf">Isótopos: mismo Z, distinto A</span></li>
+                                        <li><span class="map-leaf">1 uma y masa atómica promedio</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">📋 Elementos y Tabla Periódica</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Metales (cationes, óxidos básicos)</span></li>
+                                        <li><span class="map-leaf">No metales (aniones, óxidos ácidos)</span></li>
+                                        <li><span class="map-leaf">Metaloides (semiconductores)</span></li>
+                                        <li><span class="map-leaf">Gases nobles (estables, grupo 18)</span></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FLASHCARDS ==================== -->
+        <section id="flashcards" class="section">
+            <div class="card">
+                <h2>🃏 Flashcards de Estudio</h2>
+                <p>Haz <strong>clic</strong> en la tarjeta para voltearla y ver la respuesta. Luego califícate con honestidad.</p>
+
+                <div class="fc-stats">
+                    <span class="fc-stat good">✅ Buenas: <span id="fc-good">0</span></span>
+                    <span class="fc-stat bad">❌ Malas: <span id="fc-bad">0</span></span>
+                    <span class="fc-stat pending">⏳ Pendientes: <span id="fc-left">0</span></span>
+                    <span class="fc-stat total">📈 Historial: <span id="fc-hist">0 ✓ / 0 ✗</span></span>
+                </div>
+                <div class="fc-progress"><div class="fc-progress-bar" id="fc-bar"></div></div>
+
+                <div class="flashcard-scene" id="fc-scene">
+                    <div class="flashcard" id="fc-card" onclick="flipCard()">
+                        <div class="fc-face fc-front">
+                            <div class="fc-label">PREGUNTA</div>
+                            <div id="fc-question"></div>
+                            <span class="fc-hint">Clic para voltear ✨</span>
+                        </div>
+                        <div class="fc-face fc-back">
+                            <div class="fc-label">RESPUESTA</div>
+                            <div id="fc-answer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fc-controls" id="fc-controls">
+                    <button class="fc-btn good" id="btn-fc-good" onclick="gradeCard(true)" disabled>✅ La sabía</button>
+                    <button class="fc-btn bad" id="btn-fc-bad" onclick="gradeCard(false)" disabled>❌ No la sabía</button>
+                </div>
+
+                <div id="fc-summary" class="calc-result" style="max-width:720px;margin:1rem auto;"></div>
+                <div style="text-align:center;">
+                    <button class="calc-button" onclick="resetFlashcards()">🔄 Reiniciar Flashcards</button><br>
+                    <button class="fc-link" onclick="borrarHistorial()">Borrar historial acumulado</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HERRAMIENTAS ==================== -->
+        <section id="herramientas" class="section">
+            <div class="card">
+                <h2>🧮 Herramientas Interactivas</h2>
+                <div id="herramientas-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('herramientas-tabs','calc-masa',this)">⚖️ Masa Atómica Promedio</button>
+                        <button class="tab" onclick="showTab('herramientas-tabs','calc-isotopos',this)">🔍 Isótopos, Iones y Z/A</button>
+                        <button class="tab" onclick="showTab('herramientas-tabs','buscador-elemento',this)">🔎 Buscador de Elementos</button>
+                    </div>
+
+                    <div id="calc-masa" class="tab-content active">
+                        <div class="calculator">
+                            <div class="calc-title">⚖️ Calculadora de Masa Atómica Promedio</div>
+                            <p>Ingresa los datos de dos isótopos (masa y abundancia en %):</p>
+                            <div class="calc-input-group">
+                                <label>Masa isótopo 1 (uma):</label>
+                                <input type="number" id="masa1" step="0.0001" placeholder="ej. 34.9689" />
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Abundancia isótopo 1 (%):</label>
+                                <input type="number" id="abund1" step="0.01" placeholder="ej. 75.78" />
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Masa isótopo 2 (uma):</label>
+                                <input type="number" id="masa2" step="0.0001" placeholder="ej. 36.9659" />
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Abundancia isótopo 2 (%):</label>
+                                <input type="number" id="abund2" step="0.01" placeholder="ej. 24.22" />
+                            </div>
+                            <button class="calc-button" onclick="calcularMasaPromedio()">Calcular masa promedio</button>
+                            <div id="resultado-masa" class="calc-result"></div>
+                            <div class="tip-box" style="margin-top:1.5rem;">
+                                <strong>Ejemplo:</strong> Cloro: ³⁵Cl (34.9689 uma, 75.78%) y ³⁷Cl (36.9659 uma, 24.22%) → masa promedio ≈ 35.45 uma.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="calc-isotopos" class="tab-content">
+                        <div class="calculator">
+                            <div class="calc-title">🔍 Determinar protones, neutrones y electrones</div>
+                            <div class="calc-input-group">
+                                <label>Número atómico (Z):</label>
+                                <input type="number" id="z-isotopo" min="1" max="118" placeholder="ej. 26" />
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Número de masa (A):</label>
+                                <input type="number" id="a-isotopo" min="1" placeholder="ej. 56" />
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Carga neta (si es ion, ej. +2, -1, 0 para neutro):</label>
+                                <input type="number" id="carga-isotopo" step="1" placeholder="ej. 0" value="0" />
+                            </div>
+                            <button class="calc-button" onclick="calcularParticulas()">Calcular</button>
+                            <div id="resultado-particulas" class="calc-result"></div>
+                        </div>
+                    </div>
+
+                    <div id="buscador-elemento" class="tab-content">
+                        <div class="calculator">
+                            <div class="calc-title">🔎 Buscador de Elementos por Número Atómico</div>
+                            <div class="calc-input-group">
+                                <label>Ingresa Z (1-118):</label>
+                                <input type="number" id="z-buscar" min="1" max="118" placeholder="ej. 26" />
+                            </div>
+                            <button class="calc-button" onclick="buscarElemento()">Buscar</button>
+                            <div id="resultado-elemento" class="calc-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== APLICACIONES ==================== -->
+        <section id="aplicaciones" class="section">
+            <div class="card">
+                <h2>🏥 Aplicaciones en Ciencias de la Salud</h2>
+                <div class="img-container">
+                    <img src="assets/img/aplicaciones-salud.png" alt="Aplicaciones de la química en ciencias de la salud" class="molecule-img">
+                </div>
+                <h3>🔬 Isótopos en Medicina</h3>
+                <div class="bio-box">
+                    <ul>
+                        <li><strong>Yodo-131 (¹³¹I):</strong> diagnóstico y tratamiento de trastornos tiroideos (hipertiroidismo, cáncer de tiroides).</li>
+                        <li><strong>Tecnecio-99m (⁹⁹ᵐTc):</strong> medicina nuclear para imágenes diagnósticas (corazón, cerebro, huesos).</li>
+                        <li><strong>Carbono-14 (¹⁴C):</strong> pruebas metabólicas (test de aliento para <em>Helicobacter pylori</em>).</li>
+                    </ul>
+                </div>
+                <h3>🧪 Elementos Esenciales para el Cuerpo Humano</h3>
+                <div class="table-responsive">
+                    <table>
+                        <tr><th>Elemento</th><th>Símbolo</th><th>Función principal</th><th>Deficiencia</th></tr>
+                        <tr><td>Calcio</td><td>Ca</td><td>Huesos, contracción muscular, coagulación</td><td>Osteoporosis, tetania</td></tr>
+                        <tr><td>Hierro</td><td>Fe</td><td>Transporte de oxígeno (hemoglobina)</td><td>Anemia ferropénica</td></tr>
+                        <tr><td>Sodio</td><td>Na</td><td>Equilibrio osmótico, impulso nervioso</td><td>Hiponatremia</td></tr>
+                        <tr><td>Potasio</td><td>K</td><td>Función muscular y cardíaca</td><td>Hipopotasemia</td></tr>
+                        <tr><td>Yodo</td><td>I</td><td>Síntesis de hormonas tiroideas</td><td>Bocio, hipotiroidismo</td></tr>
+                    </table>
+                </div>
+                <h3>💊 Fármacos y Prótesis</h3>
+                <div class="pharma-box">
+                    El <strong>litio (Li)</strong> se emplea en trastornos del estado de ánimo, el <strong>platino (Pt)</strong> en quimioterapia (cisplatino) y el <strong>titanio (Ti)</strong> en implantes dentales y prótesis articulares por su biocompatibilidad.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MNEMOTECNIAS ==================== -->
+        <section id="mnemotecnias" class="section">
+            <div class="card">
+                <h2>🧠 Nemotecnias y Reglas Mnemotécnicas</h2>
+                <div class="info-box">
+                    <strong>"Z son los protones, A es masa total, neutrones se restan, y electrones son Z en neutral."</strong>
+                </div>
+                <div class="tip-box">
+                    <strong>Catión vs. Anión:</strong><br>
+                    • <strong>CA(+)TIÓN</strong>: tiene el signo "+" en la letra <strong>T</strong> → pierde electrones.<br>
+                    • <strong>ANIÓN</strong>: <strong>A</strong>umenta electrones (carga negativa "-").
+                </div>
+                <div class="bio-box">
+                    <strong>Los 8 Metaloides:</strong> B, Si, Ge, As, Sb, Te, Po, At (forman la "escalera" en la tabla periódica).
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GLOSARIO ==================== -->
+        <section id="glosario" class="section">
+            <div class="card">
+                <h2>📖 Glosario Interactivo</h2>
+                <p style="margin-bottom:1.5rem;">Haz clic en cada término para ver su definición:</p>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Átomo</strong><div class="glossary-definition">Unidad más pequeña de un elemento que conserva sus propiedades químicas.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Número atómico (Z)</strong><div class="glossary-definition">Número de protones en el núcleo. Define la identidad del elemento.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Número de masa (A)</strong><div class="glossary-definition">Suma de protones y neutrones en el núcleo (A = Z + n⁰).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Isótopo</strong><div class="glossary-definition">Átomos del mismo elemento (mismo Z) con diferente número de neutrones y masa (A).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Orbital atómico</strong><div class="glossary-definition">Región del espacio alrededor del núcleo con alta probabilidad de encontrar un electrón.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Quark</strong><div class="glossary-definition">Partícula fundamental que compone internamente a los protones y neutrones.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Uma</strong><div class="glossary-definition">Unidad de masa atómica: 1/12 de la masa del átomo de carbono-12 (≈ 1,66 × 10⁻²⁴ g).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Catión y Anión</strong><div class="glossary-definition">Catión: ion positivo (pierde e⁻). Anión: ion negativo (gana e⁻).</div></div>
+            </div>
+        </section>
+
+        <!-- ==================== ERRORES COMUNES ==================== -->
+        <section id="errores" class="section">
+            <div class="card">
+                <h2>⚠️ Errores Comunes de Estudiantes</h2>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 1: Confundir Z con A</div>
+                    <div class="correction"><strong>✓ Corrección:</strong> Z es el número de protones (identifica al elemento); A es la suma de protones y neutrones.</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 2: Pensar que un catión gana electrones</div>
+                    <div class="correction"><strong>✓ Corrección:</strong> Al perder electrones (cargas negativas), el átomo queda con carga positiva (catión).</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 3: Creer que los óxidos de metales son ácidos</div>
+                    <div class="correction"><strong>✓ Corrección:</strong> Los óxidos metálicos son básicos; los óxidos de los no metales forman soluciones ácidas en agua.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FUENTES (NUEVA PESTAÑA) ==================== -->
+        <section id="fuentes" class="section">
+            <div class="card">
+                <h2>🎧 Fuentes y Material Multimedia</h2>
+                <p>Accede a la presentación oficial de la clase en PDF y a los recursos audiovisuales complementarios.</p>
+
+                <h3>📄 Presentación de la Clase 1 (PDF)</h3>
+                <div class="pdf-viewer-container">
+                    <iframe src="assets/fuentes/pdf/CLASE_01_2027-V.pdf" title="Clase 1 - Elementos de Química PDF">
+                        Tu navegador no soporta la visualización directa de PDFs.
+                    </iframe>
+                </div>
+                <div style="margin-bottom:2rem;">
+                    <a href="assets/fuentes/pdf/CLASE_01_2027-V.pdf" download class="calc-button">⬇️ Descargar PDF de la Clase 1</a>
+                    <a href="assets/fuentes/pdf/CLASE_01_2027-V.pdf" target="_blank" class="calc-button" style="background:var(--eq-light);">🔗 Abrir en pestaña nueva</a>
+                </div>
+
+                <h3>🎬 Videos de Refuerzo</h3>
+                <div class="media-grid">
+                    <div class="media-card">
+                        <span class="media-tag">Video · Enlace externo</span>
+                        <h4>Modelo atómico moderno y números cuánticos</h4>
+                        <p>Reemplaza el atributo <code>href</code> por tu enlace de YouTube, Vimeo o Drive:</p>
+                        <div class="media-link-placeholder">URL_VIDEO_1_AQUI</div>
+                        <a href="#REEMPLAZAR_LINK_VIDEO_1" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">▶️ Ver Video (Enlace)</a>
+                    </div>
+                    <div class="media-card">
+                        <span class="media-tag">Video · Archivo en GitHub</span>
+                        <h4>Cálculo de masa atómica promedio</h4>
+                        <p>Si subes un archivo <code>.mp4</code> al repositorio, colócalo en:</p>
+                        <div class="media-link-placeholder">assets/fuentes/video/clase1-resumen.mp4</div>
+                        <video controls style="width:100%; border-radius:8px; margin-top:0.5rem;">
+                            <source src="assets/fuentes/video/clase1-resumen.mp4" type="video/mp4">
+                            Archivo de video aún no cargado.
+                        </video>
+                    </div>
+                </div>
+
+                <h3>🎙️ Podcasts y Audios</h3>
+                <div class="media-grid">
+                    <div class="media-card">
+                        <span class="media-tag">Podcast · Enlace externo</span>
+                        <h4>Episodio 1: La química en las ciencias de la salud</h4>
+                        <p>Reemplaza el enlace por tu episodio de Spotify, Apple Podcasts o Drive:</p>
+                        <div class="media-link-placeholder">URL_PODCAST_1_AQUI</div>
+                        <a href="#REEMPLAZAR_LINK_PODCAST_1" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">🎧 Escuchar Podcast</a>
+                    </div>
+                    <div class="media-card">
+                        <span class="media-tag">Audio · Archivo en GitHub</span>
+                        <h4>Repaso rápido: Isótopos, iones y tabla periódica</h4>
+                        <p>Si subes un archivo <code>.mp3</code> al repositorio, colócalo en:</p>
+                        <div class="media-link-placeholder">assets/fuentes/audio/podcast-clase1.mp3</div>
+                        <audio controls style="width:100%; margin-top:0.5rem;">
+                            <source src="assets/fuentes/audio/podcast-clase1.mp3" type="audio/mpeg">
+                            Archivo de audio aún no cargado.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BIBLIOGRAFÍA ==================== -->
+        <section id="bibliografia" class="section">
+            <div class="card">
+                <h2>📚 Bibliografía Universitaria</h2>
+                <div class="info-box">
+                    <strong>1. Chang, R., & Goldsby, K. A. (2017).</strong> <em>Química</em> (12ª ed.). McGraw-Hill.
+                </div>
+                <div class="info-box">
+                    <strong>2. Brown, T. L., LeMay, H. E., Bursten, B. E., & Murphy, C. J. (2018).</strong> <em>Química: La Ciencia Central</em> (13ª ed.). Pearson.
+                </div>
+                <div class="info-box">
+                    <strong>3. Petrucci, R. H., Herring, F. G., Madura, J. D., & Bissonnette, C. (2017).</strong> <em>Química General</em> (11ª ed.). Pearson.
+                </div>
+                <h3>Recursos en Línea</h3>
+                <div class="bio-box">
+                    • <strong>Ptable (Tabla Periódica Interactiva):</strong> <a href="https://ptable.com" target="_blank" style="color:var(--eq-blue);">https://ptable.com</a><br>
+                    • <strong>Fisher Scientific Tabla Interactiva:</strong> <a href="https://www.fishersci.es/es/es/periodic-table.html" target="_blank" style="color:var(--eq-blue);">fishersci.es</a><br>
+                    • <strong>PubChem:</strong> <a href="https://pubchem.ncbi.nlm.nih.gov" target="_blank" style="color:var(--eq-blue);">pubchem.ncbi.nlm.nih.gov</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== QUIZ (52 PREGUNTAS, 10 ALEATORIAS, ORIENTATIVO) ==================== -->
+        <section id="quiz" class="section">
+            <div class="card">
+                <h2>🎯 Quiz de Autoevaluación Orientado</h2>
+                <div class="info-box">
+                    Cada vez que inicias una ronda se seleccionan <strong>10 preguntas al azar</strong> de una base de datos de <strong>52 preguntas de la Clase 1</strong>. Si tienes dudas o te equivocas, el sistema te dará <strong>orientación y pistas</strong> para ayudarte a encontrar la respuesta correcta por ti mismo, sin revelártela directamente.
+                </div>
+                <div id="quiz-container"></div>
+                <div style="text-align:center;margin-top:1.5rem;">
+                    <button class="calc-button" onclick="cargarQuiz()">🔄 Nueva ronda de 10 preguntas</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p style="font-size:1.2rem;margin-bottom:0.5rem;">Elementos de Química · Universidad Peruana Cayetano Heredia</p>
+        <p>Comprender la materia - Cuidar la Vida</p>
+        <p style="margin-top:2rem;font-size:0.9rem;">© 2026 · Material educativo para estudiantes de ciencias de la salud</p>
+    </footer>
+
+    <script>
+        // ============================================================
+        //  NAVEGACIÓN Y UTILIDADES
+        // ============================================================
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showTab(groupId, tabId, btn) {
+            const group = document.getElementById(groupId);
+            group.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            group.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        function toggleMap(node) { node.parentElement.classList.toggle('open'); }
+
+        function toggleDefinition(el) {
+            const def = el.querySelector('.glossary-definition');
+            def.classList.toggle('show');
+            el.style.background = def.classList.contains('show') ? '#fff9e6' : 'var(--white)';
+        }
+
+        // ============================================================
+        //  FLASHCARDS
+        // ============================================================
+        const flashcards = [
+            { q: '¿Qué es la química?', a: 'Ciencia natural que estudia la composición, estructura, propiedades y transformaciones de la materia y su relación con la energía.' },
+            { q: '¿Cuáles son las propiedades generales de la materia?', a: 'Masa, volumen, peso y porosidad.' },
+            { q: '¿Cuáles son los 3 principios del modelo atómico moderno?', a: 'Niveles estacionarios (Bohr), dualidad onda-partícula (De Broglie) y principio de incertidumbre (Heisenberg).' },
+            { q: '¿Qué reemplaza el concepto de órbita en la ecuación de Schrödinger?', a: 'El orbital atómico: región del espacio con alta probabilidad de encontrar al electrón.' },
+            { q: '¿Qué indican los 4 números cuánticos (n, l, mₗ, mₛ)?', a: 'n: tamaño/nivel; l: forma; mₗ: orientación; mₛ: espín o rotación del electrón.' },
+            { q: '¿De qué partículas fundamentales están hechos protones y neutrones?', a: 'De quarks.' },
+            { q: '¿Qué diferencia a un catión de un anión?', a: 'El catión (+) pierde electrones; el anión (-) gana electrones.' },
+            { q: '¿Qué es 1 uma?', a: 'La doceava parte (1/12) de la masa de un átomo de carbono-12 (≈ 1,66 × 10⁻²⁴ g).' },
+            { q: '¿Qué son los isótopos?', a: 'Átomos con igual Z (mismo elemento) pero diferente número de neutrones y distinto A.' },
+            { q: '¿Cuáles son los 8 metaloides?', a: 'Boro (B), Silicio (Si), Germanio (Ge), Arsénico (As), Antimonio (Sb), Teluro (Te), Polonio (Po) y Astato (At).' }
+        ];
+
+        let fcIndex = 0, fcFlipped = false, fcGood = 0, fcBad = 0, fcDone = false;
+
+        function fcUpdateStats() {
+            document.getElementById('fc-good').textContent = fcGood;
+            document.getElementById('fc-bad').textContent = fcBad;
+            document.getElementById('fc-left').textContent = Math.max(0, flashcards.length - fcIndex);
+            const tg = parseInt(localStorage.getItem('fcTotalGood') || '0', 10);
+            const tb = parseInt(localStorage.getItem('fcTotalBad') || '0', 10);
+            document.getElementById('fc-hist').textContent = tg + ' ✓ / ' + tb + ' ✗';
+            document.getElementById('fc-bar').style.width = (fcIndex / flashcards.length * 100) + '%';
+        }
+
+        function fcRenderCard() {
+            const card = document.getElementById('fc-card');
+            card.classList.remove('flipped');
+            fcFlipped = false;
+            document.getElementById('fc-question').textContent = flashcards[fcIndex].q;
+            document.getElementById('fc-answer').textContent = flashcards[fcIndex].a;
+            document.getElementById('btn-fc-good').disabled = true;
+            document.getElementById('btn-fc-bad').disabled = true;
+            fcUpdateStats();
+        }
+
+        function flipCard() {
+            if (fcDone) return;
+            const card = document.getElementById('fc-card');
+            card.classList.toggle('flipped');
+            fcFlipped = card.classList.contains('flipped');
+            document.getElementById('btn-fc-good').disabled = !fcFlipped;
+            document.getElementById('btn-fc-bad').disabled = !fcFlipped;
+        }
+
+        function gradeCard(wasGood) {
+            if (!fcFlipped || fcDone) return;
+            if (wasGood) {
+                fcGood++;
+                localStorage.setItem('fcTotalGood', String(parseInt(localStorage.getItem('fcTotalGood') || '0', 10) + 1));
+            } else {
+                fcBad++;
+                localStorage.setItem('fcTotalBad', String(parseInt(localStorage.getItem('fcTotalBad') || '0', 10) + 1));
+            }
+            fcIndex++;
+            if (fcIndex < flashcards.length) fcRenderCard();
+            else {
+                fcDone = true;
+                document.getElementById('fc-scene').style.display = 'none';
+                document.getElementById('fc-controls').style.display = 'none';
+                const pct = Math.round(fcGood / (fcGood + fcBad) * 100);
+                const sum = document.getElementById('fc-summary');
+                sum.innerHTML = `<strong>Resumen:</strong> ✅ ${fcGood} buenas | ❌ ${fcBad} malas (${pct}%)`;
+                sum.classList.add('show');
+                fcUpdateStats();
+            }
+        }
+
+        function resetFlashcards() {
+            fcIndex = 0; fcGood = 0; fcBad = 0; fcDone = false;
+            document.getElementById('fc-scene').style.display = 'block';
+            document.getElementById('fc-controls').style.display = 'flex';
+            document.getElementById('fc-summary').classList.remove('show');
+            fcRenderCard();
+        }
+
+        function borrarHistorial() {
+            localStorage.removeItem('fcTotalGood');
+            localStorage.removeItem('fcTotalBad');
+            fcUpdateStats();
+        }
+
+        // ============================================================
+        //  CALCULADORAS
+        // ============================================================
+        function calcularMasaPromedio() {
+            const m1 = parseFloat(document.getElementById('masa1').value);
+            const a1 = parseFloat(document.getElementById('abund1').value);
+            const m2 = parseFloat(document.getElementById('masa2').value);
+            const a2 = parseFloat(document.getElementById('abund2').value);
+            const res = document.getElementById('resultado-masa');
+            if (isNaN(m1) || isNaN(a1) || isNaN(m2) || isNaN(a2) || Math.abs((a1 + a2) - 100) > 0.05) {
+                res.innerHTML = '<span style="color:#f44336;">⚠️ Verifica que todos los campos estén completos y las abundancias sumen 100 %.</span>';
+                res.classList.add('show'); return;
+            }
+            const promedio = (m1 * a1 + m2 * a2) / 100;
+            res.innerHTML = '<strong>Masa atómica promedio:</strong> ' + promedio.toFixed(4) + ' uma';
+            res.classList.add('show');
+        }
+
+        function calcularParticulas() {
+            const Z = parseInt(document.getElementById('z-isotopo').value);
+            const A = parseInt(document.getElementById('a-isotopo').value);
+            const carga = parseInt(document.getElementById('carga-isotopo').value) || 0;
+            const res = document.getElementById('resultado-particulas');
+            if (isNaN(Z) || isNaN(A) || Z < 1 || A < Z) {
+                res.innerHTML = '<span style="color:#f44336;">⚠️ Ingresa valores válidos (Z ≥ 1, A ≥ Z).</span>';
+                res.classList.add('show'); return;
+            }
+            res.innerHTML = `<strong>Resultado:</strong><br>🔹 Protones (p⁺): ${Z}<br>🔸 Neutrones (n⁰): ${A - Z}<br>🔹 Electrones (e⁻): ${Z - carga}`;
+            res.classList.add('show');
+        }
+
+        const elementos = {
+            1:{s:'H',n:'Hidrógeno',t:'No metal'}, 2:{s:'He',n:'Helio',t:'Gas noble'}, 3:{s:'Li',n:'Litio',t:'Metal'},
+            5:{s:'B',n:'Boro',t:'Metaloide'}, 6:{s:'C',n:'Carbono',t:'No metal'}, 7:{s:'N',n:'Nitrógeno',t:'No metal'},
+            8:{s:'O',n:'Oxígeno',t:'No metal'}, 9:{s:'F',n:'Flúor',t:'No metal'}, 10:{s:'Ne',n:'Neón',t:'Gas noble'},
+            11:{s:'Na',n:'Sodio',t:'Metal'}, 12:{s:'Mg',n:'Magnesio',t:'Metal'}, 13:{s:'Al',n:'Aluminio',t:'Metal'},
+            14:{s:'Si',n:'Silicio',t:'Metaloide'}, 15:{s:'P',n:'Fósforo',t:'No metal'}, 16:{s:'S',n:'Azufre',t:'No metal'},
+            17:{s:'Cl',n:'Cloro',t:'No metal'}, 18:{s:'Ar',n:'Argón',t:'Gas noble'}, 19:{s:'K',n:'Potasio',t:'Metal'},
+            20:{s:'Ca',n:'Calcio',t:'Metal'}, 22:{s:'Ti',n:'Titanio',t:'Metal'}, 25:{s:'Mn',n:'Manganeso',t:'Metal'},
+            26:{s:'Fe',n:'Hierro',t:'Metal'}, 29:{s:'Cu',n:'Cobre',t:'Metal'}, 30:{s:'Zn',n:'Cinc',t:'Metal'},
+            31:{s:'Ga',n:'Galio',t:'Metal'}, 35:{s:'Br',n:'Bromo',t:'No metal'}, 53:{s:'I',n:'Yodo',t:'No metal'},
+            82:{s:'Pb',n:'Plomo',t:'Metal'}
+        };
+
+        function buscarElemento() {
+            const Z = parseInt(document.getElementById('z-buscar').value);
+            const res = document.getElementById('resultado-elemento');
+            const el = elementos[Z];
+            res.innerHTML = el
+                ? `<strong>Elemento encontrado:</strong> Z = ${Z} · <strong>${el.s}</strong> (${el.n}) · ${el.t}`
+                : `⚠️ Elemento Z = ${Z} no está en el resumen rápido. Consulta Ptable en la pestaña Bibliografía.`;
+            res.classList.add('show');
+        }
+
+        // ============================================================
+        //  BASE DE DATOS DE 52 PREGUNTAS (CLASE 1 - ORIENTADAS SIN REVELAR RESPUESTA)
+        // ============================================================
+        const preguntasBase = [
+            { tema:'Modelo Atómico', pregunta:'¿Qué científico formuló el principio de incertidumbre?', opciones:['Niels Bohr','Werner Heisenberg','Erwin Schrödinger','Louis de Broglie'], correcta:1, pista:'Piensa en el físico alemán que demostró que no podemos medir posición y velocidad al mismo tiempo.' },
+            { tema:'Modelo Atómico', pregunta:'¿Quién propuso que los electrones se mueven en niveles estacionarios de energía sin perder energía?', opciones:['Niels Bohr','Louis de Broglie','Werner Heisenberg','John Dalton'], correcta:0, pista:'Es el autor de los saltos cuánticos donde se emite o absorbe un fotón.' },
+            { tema:'Modelo Atómico', pregunta:'¿Qué científico desarrolló la ecuación matemática que describe el comportamiento ondulatorio del electrón?', opciones:['Erwin Schrödinger','Niels Bohr','Werner Heisenberg','Ernest Rutherford'], correcta:0, pista:'Su ecuación usa la función de onda (ψ) para hallar regiones de probabilidad.' },
+            { tema:'Modelo Atómico', pregunta:'¿Quién propuso la dualidad onda-partícula de la materia?', opciones:['Louis de Broglie','Werner Heisenberg','Niels Bohr','J.J. Thomson'], correcta:0, pista:'Este físico francés planteó que toda partícula en movimiento tiene una onda asociada.' },
+            { tema:'Modelo Atómico', pregunta:'Según el modelo mecánico-cuántico, ¿qué es un orbital atómico?', opciones:['Una órbita circular exacta','Una región del espacio con alta probabilidad de hallar un electrón','El centro del núcleo','Un neutrón en movimiento'], correcta:1, pista:'Recuerda que el principio de incertidumbre impide conocer trayectorias exactas.' },
+            { tema:'Modelo Atómico', pregunta:'¿Cuál de las siguientes afirmaciones sobre el modelo atómico moderno es CORRECTA?', opciones:['Los electrones solo tienen propiedades de partícula','El comportamiento del electrón se describe con funciones de onda','Los electrones ocupan niveles de energía continuos','Se conoce la posición exacta del electrón'], correcta:1, pista:'Revisa la subpestaña Modelo Atómico: ¿qué describe la ecuación de Schrödinger?' },
+            { tema:'Modelo Atómico', pregunta:'Cuando un electrón pasa de un nivel de energía mayor (E₂) a uno menor (E₁):', opciones:['Absorbe un fotón','Emite un fotón','Pierde un protón','Gana un neutrón'], correcta:1, pista:'Si baja de un nivel de alta energía a uno más estable, ¿debe liberar o absorber energía?' },
+            { tema:'Modelo Atómico', pregunta:'¿Para qué tipo de cuerpos es significativa la dualidad onda-partícula?', opciones:['Para cuerpos macroscópicos','Para planetas','Para partículas submicroscópicas como el electrón','Solo para metales sólidos'], correcta:2, pista:'En objetos grandes la longitud de onda es tan diminuta que resulta insignificante.' },
+            { tema:'Números Cuánticos', pregunta:'Para un electrón con n=3, l=1, mₗ=-1, mₛ=+½, ¿a qué nivel de energía pertenece?', opciones:['Nivel 1','Nivel 2','Nivel 3','Nivel 4'], correcta:2, pista:'El número cuántico principal (n) es el que indica directamente el nivel de energía.' },
+            { tema:'Números Cuánticos', pregunta:'¿Qué describe el número cuántico secundario (l)?', opciones:['El tamaño del orbital','La forma del orbital','La orientación espacial','El giro del electrón'], correcta:1, pista:'l=0 corresponde a orbitales esféricos (s) y l=1 a orbitales en forma de mancuerna (p).' },
+            { tema:'Números Cuánticos', pregunta:'¿Cuántos electrones como máximo caben en un mismo orbital atómico?', opciones:['1','2','6','8'], correcta:1, pista:'Piensa en cuántos valores posibles tiene el número cuántico de espín (mₛ).' },
+            { tema:'Números Cuánticos', pregunta:'¿Qué valores puede tomar el número cuántico magnético (mₗ) si l = 1?', opciones:['0','0, +1','-1, 0, +1','-2, -1, 0, +1, +2'], correcta:2, pista:'La regla es que mₗ va desde -l hasta +l pasando por el cero.' },
+            { tema:'Números Cuánticos', pregunta:'¿Qué número cuántico diferencia a dos electrones que comparten el mismo orbital?', opciones:['n','l','mₗ','mₛ'], correcta:3, pista:'Si ya comparten tamaño, forma y orientación, lo único que los distingue es su sentido de rotación.' },
+            { tema:'Números Cuánticos', pregunta:'Si n = 2, ¿qué valores puede tomar l?', opciones:['0 y 1','1 y 2','0, 1 y 2','Solo 2'], correcta:0, pista:'Recuerda la fórmula: l va desde 0 hasta (n - 1).' },
+            { tema:'Partículas Subatómicas', pregunta:'¿Qué característica fundamental distingue a un elemento químico de otro?', opciones:['Su número de neutrones','Su número de protones (Z)','Su masa atómica','Su número de electrones'], correcta:1, pista:'Si cambias el número de neutrones tienes un isótopo; si cambias esta partícula positiva, cambias de elemento.' },
+            { tema:'Partículas Subatómicas', pregunta:'Para un átomo de Sodio (Na) con 11 protones y 12 neutrones, ¿cuál es su número de masa (A)?', opciones:['11','12','23','34'], correcta:2, pista:'Aplica la fórmula A = p⁺ + n⁰.' },
+            { tema:'Partículas Subatómicas', pregunta:'¿Cuántos electrones tiene el catión titanio Ti⁴⁺ si su Z = 22?', opciones:['22','26','18','48'], correcta:2, pista:'Un catión con carga +4 significa que perdió 4 electrones respecto a su estado neutro.' },
+            { tema:'Partículas Subatómicas', pregunta:'¿Cuántos neutrones tiene el anión oxígeno O²⁻ si Z = 8 y A = 16?', opciones:['6','8','10','16'], correcta:1, pista:'La carga eléctrica solo afecta a los electrones, no a las partículas del núcleo (n⁰ = A - Z).' },
+            { tema:'Partículas Subatómicas', pregunta:'Para el catión Pb²⁺ con A = 207 y 80 electrones, ¿cuál es su número de protones (Z)?', opciones:['78','80','82','125'], correcta:2, pista:'Si perdió 2 electrones y le quedaron 80, ¿cuántos tenía cuando era neutro?' },
+            { tema:'Partículas Subatómicas', pregunta:'¿Cuántos neutrones tiene el átomo neutro de Flúor (F) si Z = 9 y A = 19?', opciones:['9','10','19','28'], correcta:1, pista:'Resta el número atómico (Z) al número de masa (A).' },
+            { tema:'Partículas Subatómicas', pregunta:'El catión K⁺ tiene Z = 19 y 20 neutrones. ¿Cuál es su número de masa (A)?', opciones:['19','20','38','39'], correcta:3, pista:'A = Z + n⁰. La carga del ion no cambia la suma del núcleo.' },
+            { tema:'Partículas Subatómicas', pregunta:'¿Cuántos electrones tiene el catión Fe³⁺ si Z = 26?', opciones:['23','26','29','56'], correcta:0, pista:'Carga +3 indica una pérdida de 3 electrones.' },
+            { tema:'Partículas Subatómicas', pregunta:'¿Qué son los quarks?', opciones:['Tipos de isótopos','Partículas fundamentales que forman protones y neutrones','Electronessin carga','Óxidos ácidos'], correcta:1, pista:'Revisa el esquema de estructura interna del átomo en Conceptos → Partículas.' },
+            { tema:'Partículas Subatómicas', pregunta:'¿Cuál es la carga relativa del neutrón y del protón, respectivamente?', opciones:['-1 y +1','0 y +1','+1 y 0','0 y -1'], correcta:1, pista:'El nombre "neutrón" te da una pista directa sobre su carga.' },
+            { tema:'Partículas Subatómicas', pregunta:'Con respecto al ion Mg²⁺ (Z=12, A=24), ¿cuántos protones y electrones posee?', opciones:['12 p⁺ y 12 e⁻','12 p⁺ y 10 e⁻','10 p⁺ y 12 e⁻','12 p⁺ y 14 e⁻'], correcta:1, pista:'Z nunca cambia; la carga +2 indica que se perdieron 2 electrones.' },
+            { tema:'Partículas Subatómicas', pregunta:'Con respecto al ion Ca²⁺ (Z=20, A=40), ¿cuál es la suma total de sus partículas subatómicas (p⁺ + n⁰ + e⁻)?', opciones:['40','58','60','62'], correcta:1, pista:'Primero halla p⁺, luego n⁰ (A-Z) y finalmente e⁻ (Z-2). Luego suma los tres valores.' },
+            { tema:'Partículas Subatómicas', pregunta:'Con respecto al ion K⁺ (Z=19, A=39), ¿cuál es la suma total de p⁺ + n⁰ + e⁻?', opciones:['39','57','58','59'], correcta:1, pista:'Calcula 19 + 20 + 18.' },
+            { tema:'Partículas Subatómicas', pregunta:'Para el ion Al³⁺ (Z=13, A=27), ¿cuántos neutrones posee?', opciones:['10','13','14','27'], correcta:2, pista:'n⁰ = A - Z.' },
+            { tema:'Partículas Subatómicas', pregunta:'Para el ion X⁻ (Z=17, A=35), ¿cuántos electrones tiene?', opciones:['16','17','18','35'], correcta:2, pista:'El signo negativo (-) indica que ganó 1 electrón.' },
+            { tema:'Partículas Subatómicas', pregunta:'Para el catión Y³⁺ (Z=31, A=71), ¿cuál es la suma de sus partículas fundamentales (p⁺ + n⁰ + e⁻)?', opciones:['71','99','102','105'], correcta:1, pista:'p⁺ + n⁰ ya es A (71). Ahora súmale los electrones (31 - 3).' },
+            { tema:'Iones', pregunta:'¿Cómo se forma un anión?', opciones:['Cuando un átomo pierde electrones','Cuando un átomo gana electrones','Cuando pierde protones','Cuando gana neutrones'], correcta:1, pista:'Recuerda la nemotecnia: ANIÓN = Aumenta electrones (carga negativa).' },
+            { tema:'Iones', pregunta:'En un átomo neutro, ¿qué relación se cumple siempre?', opciones:['p⁺ = n⁰','p⁺ = e⁻','n⁰ = e⁻','A = Z'], correcta:1, pista:'Para que la carga neta sea cero, las cargas positivas y negativas deben equilibrarse.' },
+            { tema:'Iones', pregunta:'Un catión siempre posee:', opciones:['Más electrones que protones','Menos electrones que protones','Más protones que neutrones','Carga negativa'], correcta:1, pista:'Al perder cargas negativas (e⁻), predominan las cargas positivas (p⁺).' },
+            { tema:'Isótopos y Masa', pregunta:'¿En qué se diferencian los isótopos de un mismo elemento?', opciones:['En el número de protones (Z)','En el número de neutrones y masa (A)','En su símbolo químico','En su ubicación en la tabla periódica'], correcta:1, pista:'Todos los isótopos del carbono tienen 6 protones, pero varían entre C-12, C-13 y C-14.' },
+            { tema:'Isótopos y Masa', pregunta:'¿Cuántos neutrones tiene el Carbono-14 (Z=6)?', opciones:['6','7','8','14'], correcta:2, pista:'Resta Z (6) al número de masa (14).' },
+            { tema:'Isótopos y Masa', pregunta:'El protio, deuterio y tritio son isótopos del:', opciones:['Helio','Hidrógeno','Carbono','Oxígeno'], correcta:1, pista:'Son las variantes con Z=1 que tienen 0, 1 y 2 neutrones.' },
+            { tema:'Isótopos y Masa', pregunta:'¿Qué es 1 unidad de masa atómica (uma)?', opciones:['La masa de un átomo de hidrógeno','1/12 de la masa de un átomo de carbono-12','1 kg dividido entre 12','La masa de 1 mol de carbono'], correcta:1, pista:'Revisa la definición de referencia basada en el C-12 en Conceptos → Partículas y Masa.' },
+            { tema:'Isótopos y Masa', pregunta:'El bromo tiene Br-79 (78,9183 u, 50,69%) y Br-81 (80,9163 u, 49,31%). Su masa atómica promedio se aproxima a:', opciones:['78,9 u','79,9 u','80,9 u','82,0 u'], correcta:1, pista:'Como las abundancias están casi 50% / 50%, el promedio caerá justo en el punto medio.' },
+            { tema:'Isótopos y Masa', pregunta:'El cloro tiene Cl-35 (34,9689 u, 75,78%) y Cl-37 (36,9659 u, 24,22%). Su masa promedio es aproximadamente:', opciones:['34,97 u','35,45 u','36,00 u','36,97 u'], correcta:1, pista:'Como el Cl-35 es mucho más abundante (~76%), el promedio estará más cerca de 35 que de 37.' },
+            { tema:'Isótopos y Masa', pregunta:'El cobre tiene Cu-63 (62,930 u) y Cu-65 (64,928 u), con masa promedio 63,546 u. ¿Cuál isótopo es más abundante?', opciones:['Cu-63','Cu-65','Ambos tienen 50%','No se puede saber'], correcta:0, pista:'Observa hacia cuál de los dos valores (63 o 65) se inclina más el promedio 63,546.' },
+            { tema:'Isótopos y Masa', pregunta:'El magnesio tiene Mg-24 (78,99%), Mg-25 (10,00%) y Mg-26 (11,01%). ¿Cerca de qué valor estará su masa promedio?', opciones:['24,3 u','25,0 u','25,8 u','26,0 u'], correcta:0, pista:'Casi el 79% del magnesio natural es Mg-24.' },
+            { tema:'Isótopos y Masa', pregunta:'El neón tiene Ne-20 (90,48%), Ne-21 (0,27%) y Ne-22 (9,25%). Su masa atómica promedio está más cerca de:', opciones:['20,18 u','21,00 u','21,50 u','22,00 u'], correcta:0, pista:'Más del 90% corresponde al isótopo de masa ~20.' },
+            { tema:'Elementos y Tabla', pregunta:'¿Cuál de las siguientes afirmaciones describe correctamente a un elemento químico?', opciones:['Puede descomponerse por reacciones químicas','Está formado por átomos con igual número de protones','Siempre tiene igual número de neutrones','Se representa con letras minúsculas como "mg"'], correcta:1, pista:'Revisa la definición de elemento químico y la escritura correcta de sus símbolos (ej. Mg).' },
+            { tema:'Elementos y Tabla', pregunta:'¿Cuál de las siguientes propiedades NO corresponde a los metales?', opciones:['Son dúctiles y maleables','Tienen altos puntos de fusión','Tienden a perder electrones formando cationes','Sus óxidos suelen ser ácidos'], correcta:3, pista:'¿Qué tipo de óxidos forman los metales en comparación con los no metales?' },
+            { tema:'Elementos y Tabla', pregunta:'Con respecto a los no metales, es CORRECTO afirmar que:', opciones:['Son buenos conductores de electricidad','A temperatura ambiente solo son gases','Tienden a ganar electrones formando aniones','Sus óxidos son básicos'], correcta:2, pista:'Recuerda que el bromo es líquido y el azufre sólido; además suelen ganar e⁻.' },
+            { tema:'Elementos y Tabla', pregunta:'¿Qué grupo de elementos se caracteriza por ser semiconductores cuya conductividad aumenta con la temperatura?', opciones:['Metales','No metales','Metaloides','Gases nobles'], correcta:2, pista:'Son los 8 elementos que están en la escalera entre metales y no metales (ej. Si, Ge).' },
+            { tema:'Elementos y Tabla', pregunta:'¿Cuál de los siguientes conjuntos contiene ÚNICAMENTE metales?', opciones:['Na, Fe, Cu, Al, K','O, Cl, S, N, C','Si, Ge, As, B, Te','He, Ne, Ar, Kr, Xe'], correcta:0, pista:'Busca la lista de elementos que suelen formar cationes y conducir electricidad.' },
+            { tema:'Elementos y Tabla', pregunta:'¿Cuál de los siguientes conjuntos contiene ÚNICAMENTE no metales?', opciones:['Na, K, Ca, Mg','O, Cl, S, N, C','Fe, Cu, Al, Zn','B, Si, Ge, As'], correcta:1, pista:'Son elementos típicos de la zona superior derecha de la tabla periódica.' },
+            { tema:'Elementos y Tabla', pregunta:'Los gases nobles (He, Ne, Ar, Kr, Xe, Rn) se caracterizan por:', opciones:['Ser muy reactivos','Tener su capa de valencia completa y ser muy estables','Formar óxidos ácidos fácilmente','Ser líquidos a temperatura ambiente'], correcta:1, pista:'Están en el grupo 18 y casi nunca reaccionan con otros elementos.' },
+            { tema:'Química y Salud', pregunta:'¿Qué rama de la química estudia la composición química de los seres vivos y sus procesos?', opciones:['Bioquímica','Termoquímica','Electroquímica','Mineralogía'], correcta:0, pista:'El prefijo "bio-" hace referencia a la vida.' },
+            { tema:'Química y Salud', pregunta:'¿Qué metal biocompatible se emplea frecuentemente en prótesis óseas e implantes dentales?', opciones:['Plomo (Pb)','Sodio (Na)','Titanio (Ti)','Mercurio (Hg)'], correcta:2, pista:'Es un metal resistente que el cuerpo humano no rechaza (osteointegración).' },
+            { tema:'Química y Salud', pregunta:'¿Qué isótopo radiactivo se utiliza en el diagnóstico y tratamiento de trastornos tiroideos?', opciones:['Carbono-14','Yodo-131','Sodio-23','Helio-4'], correcta:1, pista:'La glándula tiroides utiliza este elemento para fabricar sus hormonas.' }
+        ];
+
+        let preguntasActuales = [];
+        let quizIndex = 0;
+        let quizAciertos = 0;
+        let intentoActual = 0;
+
+        function cargarQuiz() {
+            const shuffled = [...preguntasBase];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            preguntasActuales = shuffled.slice(0, 10);
+            quizIndex = 0;
+            quizAciertos = 0;
+            mostrarPregunta();
+        }
+
+        function mostrarPregunta() {
+            intentoActual = 0;
+            const container = document.getElementById('quiz-container');
+            if (quizIndex >= preguntasActuales.length) {
+                const pct = Math.round(quizAciertos / preguntasActuales.length * 100);
+                container.innerHTML = `
+                    <div class="quiz-container" style="text-align:center;">
+                        <h3 style="color:var(--eq-gold);">¡Ronda de 10 preguntas completada!</h3>
+                        <p style="font-size:1.6rem; margin:1rem 0;">✅ Lograste ${quizAciertos} de ${preguntasActuales.length} al primer intento</p>
+                        <p>Precisión inicial: ${pct}%</p>
+                        <p style="margin-top:0.5rem;">${pct >= 80 ? '🎉 ¡Excelente dominio de la Clase 1!' : '💡 Revisa la pestaña Conceptos y vuelve a intentarlo con nuevas preguntas aleatorias.'}</p>
+                        <button class="calc-button" onclick="cargarQuiz()" style="margin-top:1.5rem;">🔄 Nueva ronda aleatoria</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = preguntasActuales[quizIndex];
+            const opcionesHtml = q.opciones.map((opt, idx) =>
+                `<button class="quiz-option" onclick="evaluarOpcion(${quizIndex}, ${idx}, this)">${opt}</button>`
+            ).join('');
+
+            container.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-progress">
+                        <span>Pregunta ${quizIndex + 1} de ${preguntasActuales.length}</span>
+                        <span>✅ Aciertos al 1° intento: ${quizAciertos}</span>
+                    </div>
+                    <div class="quiz-badge">Tema: ${q.tema}</div>
+                    <div class="quiz-question">${q.pregunta}</div>
+                    <div class="quiz-options">${opcionesHtml}</div>
+                    <div class="quiz-feedback" id="feedback-actual"></div>
+                    <div class="quiz-actions">
+                        <button class="quiz-secondary-btn" onclick="mostrarPista(${quizIndex})">💡 Necesito una pista</button>
+                        <button class="quiz-secondary-btn" id="btn-siguiente" onclick="siguientePregunta()" style="display:none; background:var(--eq-gold); color:var(--eq-dark); border-color:var(--eq-gold);">Siguiente pregunta →</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function mostrarPista(idx) {
+            const q = preguntasActuales[idx];
+            const fb = document.getElementById('feedback-actual');
+            fb.innerHTML = `<strong>💡 Orientación para buscar la respuesta:</strong> ${q.pista}`;
+            fb.style.background = '#fff3cd';
+            fb.style.borderLeft = '5px solid #ffc107';
+            fb.style.display = 'block';
+        }
+
+        function evaluarOpcion(idx, opcionSeleccionada, btn) {
+            const q = preguntasActuales[idx];
+            const fb = document.getElementById('feedback-actual');
+            const opts = btn.parentElement.querySelectorAll('.quiz-option');
+
+            if (opcionSeleccionada === q.correcta) {
+                btn.classList.add('selected-ok');
+                opts.forEach(o => o.disabled = true);
+                if (intentoActual === 0) quizAciertos++;
+                fb.innerHTML = `<strong>✅ ¡Muy bien! Has encontrado la respuesta correcta.</strong><br><span style="font-size:0.95rem;">Orientación: ${q.pista}</span>`;
+                fb.style.background = '#d4edda';
+                fb.style.borderLeft = '5px solid #28a745';
+                fb.style.display = 'block';
+                document.getElementById('btn-siguiente').style.display = 'inline-block';
+            } else {
+                intentoActual++;
+                btn.classList.add('selected-try');
+                btn.disabled = true;
+                fb.innerHTML = `<strong>🤔 Aún no es la opción adecuada. Intenta de nuevo.</strong><br><strong>Orientación:</strong> ${q.pista}`;
+                fb.style.background = '#ffe6e6';
+                fb.style.borderLeft = '5px solid #dc3545';
+                fb.style.display = 'block';
+            }
+        }
+
+        function siguientePregunta() {
+            quizIndex++;
+            mostrarPregunta();
+        }
+
+        // ============================================================
+        //  INICIALIZACIÓN
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            fcRenderCard();
+            cargarQuiz();
+            document.querySelectorAll('.img-container img, .molecule-img').forEach(img => {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function() { window.open(this.src, '_blank'); });
+            });
+        });
+    </script>
+</body>
+</html>
