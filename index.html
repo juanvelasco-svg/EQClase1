@@ -1322,7 +1322,7 @@
                         <span class="media-tag">Video · Química, Átomos y Elementos</span>
                         <h4>Aprender los primeros pasos en Química</h4>
                         <video controls playsinline preload="metadata" style="width:100%; border-radius:8px; margin-top:auto;">
-                            <source src="https://raw.githubusercontent.com/juanvelasco-svg/EQClase1/main/assets/fuentes/video/quimica_atomos_elementos.mp4" type="video/mp4">
+                            <source src="assets/fuentes/video/quimica_atomos_elementos.mp4" type="video/mp4">
                             Tu navegador no soporta la reproducción de video.
                         </video>
                     </div>
@@ -1339,7 +1339,7 @@
                         <span class="media-tag">Podcast · Audio</span>
                         <h4>Por qué nada es realmente sólido: ¡los átomos son huecos!</h4>
                         <audio controls preload="metadata" style="width:100%; margin-top:auto;">
-                            <source src="https://raw.githubusercontent.com/juanvelasco-svg/EQClase1/main/assets/fuentes/audio/podcast_nada_es_solido.mp3" type="audio/mpeg">
+                            <source src="assets/fuentes/audio/podcast_nada_es_solido.mp3" type="audio/mpeg">
                             Tu navegador no soporta la reproducción de audio.
                         </audio>
                     </div>
@@ -1394,6 +1394,35 @@
         // ============================================================
         //  NAVEGACIÓN Y UTILIDADES
         // ============================================================
+        // Respaldo: si un video/audio local falla al cargar, se intenta con la URL remota
+        document.addEventListener('error', function (e) {
+            const el = e.target;
+            if (!el || el.tagName !== 'SOURCE') return;
+            const src = el.getAttribute('src') || '';
+            const fallbacks = {
+                'assets/fuentes/video/quimica_atomos_elementos.mp4': 'https://raw.githubusercontent.com/juanvelasco-svg/EQClase1/main/assets/fuentes/video/quimica_atomos_elementos.mp4',
+                'assets/fuentes/audio/podcast_nada_es_solido.mp3': 'https://raw.githubusercontent.com/juanvelasco-svg/EQClase1/main/assets/fuentes/audio/podcast_nada_es_solido.mp3'
+            };
+            if (fallbacks[src]) {
+                el.removeAttribute('src');
+                const media = el.parentElement; // <video> o <audio>
+                el.setAttribute('src', fallbacks[src]);
+                media.load();
+            }
+        }, true);
+
+        // Aviso claro cuando un video/audio no puede reproducirse (archivo dañado o no disponible)
+        document.querySelectorAll('video, audio').forEach(function (media) {
+            media.addEventListener('error', function () {
+                const card = media.closest('.media-card');
+                if (!card || card.querySelector('.media-error')) return;
+                const warn = document.createElement('div');
+                warn.className = 'media-error';
+                warn.style.cssText = 'background:#fdecea;border-left:3px solid #dc3545;color:#b02a37;padding:0.6rem 0.8rem;border-radius:0 8px 8px 0;font-size:0.9rem;';
+                warn.innerHTML = '⚠️ No se pudo cargar este archivo multimedia. Es posible que aún no esté disponible: reemplaza el archivo en <code>assets/fuentes/</code> (debe ser un MP4/MP3 real, no un marcador de posición).';
+                media.insertAdjacentElement('afterend', warn);
+            });
+        });
         function showSection(sectionId, btn) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             document.getElementById(sectionId).classList.add('active');
